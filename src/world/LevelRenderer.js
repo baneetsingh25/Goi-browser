@@ -11,6 +11,43 @@
 
 import * as THREE from 'three';
 
+/**
+ * Fetches `${url}.gz` (pre-compressed, ~3.5x smaller) and decompresses it in the browser.
+ * Falls back to the raw `url` if the .gz file is missing. Reports real download progress (0..1).
+ */
+async function fetchCompressedBinary(url, onProgress = () => {}) {
+  let res = await fetch(`${url}.gz`);
+  if (!res.ok) {
+    res = await fetch(url);
+    if (!res.ok) throw new Error(`Failed to load ${url}`);
+  }
+
+  const total = Number(res.headers.get('content-length')) || 0;
+  let received = 0;
+  const chunks = [];
+  const reader = res.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    if (total) onProgress(Math.min(1, received / total));
+  }
+  const raw = new Uint8Array(received);
+  let offset = 0;
+  for (const c of chunks) {
+    raw.set(c, offset);
+    offset += c.length;
+  }
+
+  // gzip magic bytes: if the host already decoded it, the data is plain and used as-is
+  const isGzip = raw.length > 2 && raw[0] === 0x1f && raw[1] === 0x8b;
+  if (!isGzip) return raw.buffer;
+
+  const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return await new Response(stream).arrayBuffer();
+}
+
 export class LevelRenderer {
   constructor(scene) {
     this.scene = scene;
@@ -766,14 +803,12 @@ export class LevelRenderer {
     }
     const meta = await metaRes.json();
 
-    onProgress(0.45, 'Streaming 3D mountain & prop meshes (686,758 triangles)...');
-    const binRes = await fetch('/extracted/mountain_meshes.bin');
-    if (!binRes.ok) {
-      throw new Error('Failed to load /extracted/mountain_meshes.bin');
-    }
-    const buffer = await binRes.arrayBuffer();
+    onProgress(0.20, 'Streaming 3D mountain & prop meshes (686,758 triangles)...');
+    const buffer = await fetchCompressedBinary('/extracted/mountain_meshes.bin', (p) => {
+      onProgress(0.20 + p * 0.60, `Streaming 3D mountain & prop meshes (${Math.round(p * 100)}%)...`);
+    });
 
-    onProgress(0.85, 'Uploading 686,758 triangles to WebGL 2.0 GPU...');
+    onProgress(0.82, 'Uploading 686,758 triangles to WebGL 2.0 GPU...');
 
     const positions = new Float32Array(
       buffer,
@@ -887,9 +922,10 @@ export class LevelRenderer {
       const envMetaRes = await fetch('/extracted/env_meshes.json');
       if (envMetaRes.ok) {
         const envMeta = await envMetaRes.json();
-        const envBinRes = await fetch('/extracted/env_meshes.bin');
-        if (envBinRes.ok) {
-          const envBuffer = await envBinRes.arrayBuffer();
+        const envBuffer = await fetchCompressedBinary('/extracted/env_meshes.bin', (p) => {
+          onProgress(0.85 + p * 0.10, `Streaming props and environment (${Math.round(p * 100)}%)...`);
+        });
+        if (envBuffer) {
           const envPositions = new Float32Array(envBuffer, envMeta.positionsByteOffset, envMeta.positionsByteLength / 4);
           const envNormals = new Float32Array(envBuffer, envMeta.normalsByteOffset, envMeta.normalsByteLength / 4);
           const envIndices = new Uint32Array(envBuffer, envMeta.indicesByteOffset, envMeta.indicesByteLength / 4);

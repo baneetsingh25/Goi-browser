@@ -1136,8 +1136,23 @@ export class UIManager {
   }
 
   setLoadingProgress(percent, statusText) {
+    const pct = Math.min(100, Math.max(0, percent));
+    const bootFill = document.getElementById('boot-fill');
+    const bootStatus = document.getElementById('boot-status');
+    const bootPct = document.getElementById('boot-pct');
+    const bootLoader = document.getElementById('boot-loader');
+    if (bootFill) bootFill.style.width = `${Math.max(3, pct)}%`;
+    if (bootStatus && statusText) bootStatus.textContent = statusText;
+    if (bootPct) bootPct.textContent = `${Math.round(pct)}%`;
+    if (pct >= 100 && bootLoader) {
+      setTimeout(() => {
+        bootLoader.classList.add('boot-done');
+        setTimeout(() => bootLoader.remove(), 700);
+      }, 300);
+    }
+
     if (this.loadingBarFill) {
-      this.loadingBarFill.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+      this.loadingBarFill.style.width = `${pct}%`;
     }
     if (this.loadingStatusText && statusText) {
       this.loadingStatusText.textContent = statusText;
