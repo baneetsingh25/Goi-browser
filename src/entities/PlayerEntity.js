@@ -9,6 +9,7 @@
 
 import * as THREE from 'three';
 import { PHYSICS_CONSTANTS } from '../physics/PhysicsWorld.js';
+import { assetUrl } from '../utils/assetUrl.js';
 
 function smoothstep(edge0, edge1, x) {
   const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
@@ -87,18 +88,18 @@ export class PlayerEntity {
       return t;
     };
 
-    this.potStandardTex = loadTex('/extracted/textures/pot_albedo.png', true);
-    this.potGoldTex = loadTex('/extracted/textures/pot_gold_albedo.png', true);
-    const potNormalTex = loadTex('/extracted/textures/pot_normal.png', false);
+    this.potStandardTex = loadTex(assetUrl('extracted/textures/pot_albedo.png'), true);
+    this.potGoldTex = loadTex(assetUrl('extracted/textures/pot_gold_albedo.png'), true);
+    const potNormalTex = loadTex(assetUrl('extracted/textures/pot_normal.png'), false);
 
-    const dudeDiffuseTex = loadTex('/extracted/textures/dude_diffuse.png', true);
-    const dudeNormalTex = loadTex('/extracted/textures/dude_normal.png', false);
+    const dudeDiffuseTex = loadTex(assetUrl('extracted/textures/dude_diffuse.png'), true);
+    const dudeNormalTex = loadTex(assetUrl('extracted/textures/dude_normal.png'), false);
 
-    const hammerAlbedoTex = loadTex('/extracted/textures/hammer_albedo.png', true);
-    const hammerNormalTex = loadTex('/extracted/textures/hammer_normal.png', false);
-    const handleAlbedoTex = loadTex('/extracted/textures/handle_albedo.png', true);
+    const hammerAlbedoTex = loadTex(assetUrl('extracted/textures/hammer_albedo.png'), true);
+    const hammerNormalTex = loadTex(assetUrl('extracted/textures/hammer_normal.png'), false);
+    const handleAlbedoTex = loadTex(assetUrl('extracted/textures/handle_albedo.png'), true);
 
-    const res = await fetch('/extracted/player_meshes.json');
+    const res = await fetch(assetUrl('extracted/player_meshes.json'));
     const meshes = await res.json();
 
     // 1. Exact Cauldron Mesh (Mesh[2330])

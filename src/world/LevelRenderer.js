@@ -10,6 +10,7 @@
  */
 
 import * as THREE from 'three';
+import { assetUrl } from '../utils/assetUrl.js';
 
 /**
  * Fetches `${url}.gz` (pre-compressed, ~3.5x smaller) and decompresses it in the browser.
@@ -71,12 +72,12 @@ export class LevelRenderer {
     const texLoader = new THREE.TextureLoader();
 
     // Authentic seamless photographic rock diffuse & normal maps extracted from sharedassets1.assets
-    this.rockAlbedoTexture = texLoader.load('/extracted/textures/rock_albedo.png');
+    this.rockAlbedoTexture = texLoader.load(assetUrl('extracted/textures/rock_albedo.png'));
     this.rockAlbedoTexture.wrapS = THREE.RepeatWrapping;
     this.rockAlbedoTexture.wrapT = THREE.RepeatWrapping;
     this.rockAlbedoTexture.colorSpace = THREE.SRGBColorSpace;
 
-    this.rockNormalTexture = texLoader.load('/extracted/textures/rock_normal.png');
+    this.rockNormalTexture = texLoader.load(assetUrl('extracted/textures/rock_normal.png'));
     this.rockNormalTexture.wrapS = THREE.RepeatWrapping;
     this.rockNormalTexture.wrapT = THREE.RepeatWrapping;
 
@@ -797,14 +798,14 @@ export class LevelRenderer {
    */
   async loadExtractedMountain(spawners = [], onProgress = () => {}) {
     onProgress(0.15, 'Fetching extracted 3D mountain metadata...');
-    const metaRes = await fetch('/extracted/mountain_meshes.json');
+    const metaRes = await fetch(assetUrl('extracted/mountain_meshes.json'));
     if (!metaRes.ok) {
-      throw new Error('Failed to load /extracted/mountain_meshes.json');
+      throw new Error('Failed to load mountain_meshes.json');
     }
     const meta = await metaRes.json();
 
     onProgress(0.20, 'Streaming 3D mountain & prop meshes (686,758 triangles)...');
-    const buffer = await fetchCompressedBinary('/extracted/mountain_meshes.bin', (p) => {
+    const buffer = await fetchCompressedBinary(assetUrl('extracted/mountain_meshes.bin'), (p) => {
       onProgress(0.20 + p * 0.60, `Streaming 3D mountain & prop meshes (${Math.round(p * 100)}%)...`);
     });
 
@@ -919,10 +920,10 @@ export class LevelRenderer {
 
     // Stream and render Mountain_NoCollide (Blue Door, Window, Stairs, Vines, Cobblestone Arch) + Background props
     try {
-      const envMetaRes = await fetch('/extracted/env_meshes.json');
+      const envMetaRes = await fetch(assetUrl('extracted/env_meshes.json'));
       if (envMetaRes.ok) {
         const envMeta = await envMetaRes.json();
-        const envBuffer = await fetchCompressedBinary('/extracted/env_meshes.bin', (p) => {
+        const envBuffer = await fetchCompressedBinary(assetUrl('extracted/env_meshes.bin'), (p) => {
           onProgress(0.85 + p * 0.10, `Streaming props and environment (${Math.round(p * 100)}%)...`);
         });
         if (envBuffer) {

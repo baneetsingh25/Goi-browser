@@ -23,11 +23,15 @@
   user-select: none;
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: var(--page-bg);
   color: var(--text-main);
   font-family: var(--font-sans);
@@ -40,19 +44,18 @@ body {
 
 /* ============================================================================
    OUTER PAGE STAGE & CENTERED GAME VIEWPORT SHELL
-   (Matches the uploaded screenshot layout)
    ============================================================================ */
 .page-stage {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
   background: radial-gradient(circle at 15% 15%, rgba(16, 40, 28, 0.22), transparent 50%),
     var(--page-bg);
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.25rem 3rem 1.25rem;
 }
 
 .viewport-shell {
@@ -74,33 +77,220 @@ body {
   border: none;
 }
 
-.outer-stage-footer {
+/* Quick Control Pill Bar below game screen */
+.stage-quick-tips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  padding: 0.45rem 1.1rem;
+  border-radius: 9999px;
+  background: rgba(18, 24, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.stage-quick-tips strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.stage-quick-tips span {
+  opacity: 0.9;
+}
+
+/* ============================================================================
+   SEMANTIC SEO GUIDE & FAQS SECTION (Google & Search Engine Optimized)
+   ============================================================================ */
+.seo-section {
+  width: min(92vw, 1060px);
+  margin-top: 1.5rem;
+  user-select: text;
+}
+
+.seo-container {
   display: flex;
   flex-direction: column;
+  gap: 2rem;
+  background: rgba(14, 18, 22, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 2.2rem 2.4rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+}
+
+.seo-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 1.4rem;
+}
+
+.seo-main-title {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.65rem;
+}
+
+.seo-tagline {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  max-width: 900px;
+}
+
+.seo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.6rem;
+}
+
+.seo-card {
+  background: rgba(22, 28, 34, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.seo-card-header {
+  display: flex;
   align-items: center;
-  gap: 0.2rem;
-  font-size: 0.75rem;
-  color: #6b7280;
-  text-align: center;
-  line-height: 1.45;
+  gap: 0.6rem;
 }
 
-.outer-stage-footer strong {
+.seo-card-icon {
+  font-size: 1.25rem;
+}
+
+.seo-card h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.seo-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.seo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
   color: #cbd5e1;
-  font-weight: 600;
 }
 
-.outer-stage-footer kbd {
-  display: inline-block;
-  padding: 0.08rem 0.4rem;
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
+.seo-list li strong {
+  color: #e2e8f0;
+}
+
+.seo-faq-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.6rem;
+}
+
+.seo-faq-wrap h2 {
+  font-size: 1.2rem;
   font-weight: 600;
-  color: #d1d5db;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 5px;
-  margin: 0 0.08rem;
+  color: #f8fafc;
+}
+
+.seo-faq-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.seo-faq-item {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  background: rgba(20, 26, 32, 0.5);
+  overflow: hidden;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.seo-faq-item[open] {
+  background: rgba(26, 34, 42, 0.85);
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+.seo-faq-item summary {
+  padding: 0.95rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  outline: none;
+}
+
+.seo-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-faq-item summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.seo-faq-item[open] summary::after {
+  content: '−';
+  color: #d9a441;
+}
+
+.seo-faq-body {
+  padding: 0 1.2rem 1rem 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.seo-bottom-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.seo-bottom-footer a {
+  color: #d9a441;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.seo-bottom-footer a:hover {
+  color: #f5e0a3;
+  text-decoration: underline;
+}
+
+.seo-copyright {
+  font-size: 0.78rem;
+  color: #475569;
 }
 
 #game-canvas {

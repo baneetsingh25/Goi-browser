@@ -7,6 +7,8 @@
  * Web Audio synthesis fallback.
  */
 
+import { assetUrl } from '../utils/assetUrl.js';
+
 export class SoundManager {
   constructor() {
     this.ctx = null;
@@ -28,7 +30,7 @@ export class SoundManager {
 
   async loadExtractedAudio() {
     try {
-      const res = await fetch('/extracted/audio_manifest.json');
+      const res = await fetch(assetUrl('extracted/audio_manifest.json'));
       if (!res.ok) return;
       this.manifest = await res.json();
       this.manifestLoaded = true;
@@ -66,7 +68,7 @@ export class SoundManager {
     await Promise.allSettled(
       entries.map(async ([name, url]) => {
         if (this.buffers.has(name)) return;
-        const r = await fetch(url);
+        const r = await fetch(assetUrl(url));
         if (!r.ok) return;
         const arr = await r.arrayBuffer();
         const audioBuf = await this.ctx.decodeAudioData(arr);

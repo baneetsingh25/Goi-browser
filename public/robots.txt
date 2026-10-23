@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://baneetsingh25.github.io/Goi-browser/sitemap.xml

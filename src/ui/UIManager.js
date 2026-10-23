@@ -7,6 +7,7 @@
  */
 
 import { ZONES } from '../world/LevelData.js';
+import { assetUrl } from '../utils/assetUrl.js';
 
 export class UIManager {
   constructor(callbacks = {}) {
@@ -167,7 +168,7 @@ export class UIManager {
         this.renderMenuArt(0, 0);
       }
     };
-    this._rockTexImg.src = '/extracted/textures/rock_albedo.png';
+    this._rockTexImg.src = assetUrl('extracted/textures/rock_albedo.png');
 
     this._rebuildMenuArtCaches();
 

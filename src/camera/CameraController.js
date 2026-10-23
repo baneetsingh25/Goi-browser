@@ -39,12 +39,13 @@ export class CameraController {
     this.domElement.addEventListener(
       'wheel',
       (e) => {
+        e.preventDefault();
         this.targetDistance = Math.max(
           this.minDistance,
           Math.min(this.maxDistance, this.targetDistance + e.deltaY * 0.008)
         );
       },
-      { passive: true }
+      { passive: false }
     );
   }
 

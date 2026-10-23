@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="potGrad" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#3b4249" />
+      <stop offset="50%" stop-color="#1e2328" />
+      <stop offset="100%" stop-color="#0e1114" />
+    </radialGradient>
+    <linearGradient id="hammerWood" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5a2b" />
+      <stop offset="50%" stop-color="#cd853f" />
+      <stop offset="100%" stop-color="#deb887" />
+    </linearGradient>
+    <linearGradient id="hammerSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cfd8dc" />
+      <stop offset="50%" stop-color="#78909c" />
+      <stop offset="100%" stop-color="#37474f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#14191f" stroke="#d9a441" stroke-width="2"/>
+
+  <!-- Hammer Shaft angled out of pot -->
+  <line x1="28" y1="36" x2="48" y2="12" stroke="url(#hammerWood)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Hammer Head -->
+  <rect x="42" y="7" width="12" height="7" rx="1.5" transform="rotate(-40 48 10.5)" fill="url(#hammerSteel)" stroke="#263238" stroke-width="0.8"/>
+
+  <!-- Cauldron Rim -->
+  <ellipse cx="28" cy="34" rx="16" ry="4.5" fill="#2d343c" stroke="#4f5b66" stroke-width="1.2"/>
+  <ellipse cx="28" cy="34" rx="13" ry="3" fill="#0b0e11"/>
+
+  <!-- Cauldron Body -->
+  <path d="M12 34 C12 48, 16 54, 28 54 C40 54, 44 48, 44 34 Z" fill="url(#potGrad)" stroke="#111519" stroke-width="1.5"/>
+
+  <!-- Cauldron side lug handle -->
+  <path d="M11 36 C8 36, 8 40, 11 41" fill="none" stroke="#546e7a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M45 36 C48 36, 48 40, 45 41" fill="none" stroke="#546e7a" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Cauldron highlight reflection -->
+  <path d="M16 38 C17 48, 20 51, 25 52" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

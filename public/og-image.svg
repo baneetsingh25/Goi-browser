@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#243342" />
+      <stop offset="60%" stop-color="#10171e" />
+      <stop offset="100%" stop-color="#070a0d" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e0a3" />
+      <stop offset="50%" stop-color="#d9a441" />
+      <stop offset="100%" stop-color="#9a6e1a" />
+    </linearGradient>
+    <linearGradient id="pot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#37474f" />
+      <stop offset="50%" stop-color="#21272b" />
+      <stop offset="100%" stop-color="#121517" />
+    </linearGradient>
+    <linearGradient id="hammer" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8d6e63" />
+      <stop offset="50%" stop-color="#bcaaa4" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Mountain Silhouettes in Background -->
+  <path d="M0 630 L220 380 L380 470 L640 260 L840 430 L1020 310 L1200 520 L1200 630 Z" fill="#0d1318" opacity="0.6"/>
+  <path d="M0 630 L160 480 L320 540 L520 410 L780 560 L980 440 L1200 580 L1200 630 Z" fill="#151d24" opacity="0.8"/>
+
+  <!-- Subtle grid / mist -->
+  <circle cx="600" cy="220" r="340" fill="#d9a441" opacity="0.04" filter="blur(40px)"/>
+
+  <!-- Badge Top -->
+  <rect x="440" y="70" width="320" height="38" rx="19" fill="rgba(217, 164, 65, 0.12)" stroke="#d9a441" stroke-width="1.5"/>
+  <text x="600" y="95" font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" font-weight="600" fill="#f5e0a3" text-anchor="middle" letter-spacing="2">PLAY ONLINE IN YOUR BROWSER</text>
+
+  <!-- Main Game Title -->
+  <text x="600" y="190" font-family="'Georgia', serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="1">Getting Over It</text>
+  <text x="600" y="240" font-family="'Georgia', serif" font-size="34" font-style="italic" fill="url(#gold)" text-anchor="middle">with Bennett Foddy</text>
+
+  <!-- Subtitle Tagline with Target SEO Keywords -->
+  <text x="600" y="300" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="500" fill="#b0bec5" text-anchor="middle">
+    GOI Browser Edition • Real Box2D Physics • 680K+ Mountain Triangles • 60 FPS
+  </text>
+
+  <!-- Pot & Hammer Graphic in Center -->
+  <g transform="translate(600, 395)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="72" rx="90" ry="16" fill="#000000" opacity="0.5"/>
+    
+    <!-- Hammer angled out -->
+    <line x1="10" y1="10" x2="110" y2="-90" stroke="url(#hammer)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Hammer Head -->
+    <rect x="95" y="-115" width="40" height="22" rx="4" transform="rotate(-40 115 -104)" fill="#cfd8dc" stroke="#37474f" stroke-width="2"/>
+    <rect x="110" y="-120" width="12" height="32" rx="2" transform="rotate(-40 115 -104)" fill="#78909c"/>
+
+    <!-- Cauldron Body -->
+    <path d="M-65 0 C-65 50, -50 70, 0 70 C50 70, 65 50, 65 0 Z" fill="url(#pot)" stroke="#1a2024" stroke-width="3"/>
+    <!-- Cauldron Rim -->
+    <ellipse cx="0" cy="0" rx="65" ry="16" fill="#2d373e" stroke="#4f5b66" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="55" ry="11" fill="#0a0c0e"/>
+    <!-- Highlight on pot -->
+    <path d="M-45 10 C-45 40, -30 55, -5 60" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Feature Pills Bottom -->
+  <g transform="translate(600, 530)">
+    <!-- Pill 1 -->
+    <rect x="-380" y="0" width="220" height="42" rx="21" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="-270" y="27" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#e0e0e0" text-anchor="middle">⚡ Zero Download</text>
+
+    <!-- Pill 2 -->
+    <rect x="-110" y="0" width="220" height="42" rx="21" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="0" y="27" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#e0e0e0" text-anchor="middle">🔓 Unblocked & Free</text>
+
+    <!-- Pill 3 -->
+    <rect x="160" y="0" width="220" height="42" rx="21" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="270" y="27" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#e0e0e0" text-anchor="middle">🎧 Full Voiceover & SFX</text>
+  </g>
+</svg>
