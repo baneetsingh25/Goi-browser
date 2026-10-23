@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Getting Over It with Bennett Foddy — version 1.7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;600&family=Reenie+Beanie&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         OUTER DARK PAGE STAGE & CENTERED GAME VIEWPORT BOX
+         ==================================================================== -->
+    <main class="page-stage">
+      <div id="game-viewport-shell" class="viewport-shell">
+        <!-- 3D WebGL 2.0 Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Fade Transition Overlay (Black fade between Main Menu, Game, and Credits) -->
+        <div id="fade-overlay" class="fade-overlay"></div>
+
+        <!-- ================================================================
+             STAGE 1: AUTHENTIC GETTING OVER IT v1.7 MAIN MENU (level0 Loader)
+             ================================================================ -->
+        <section id="goi-menu-screen" class="goi-menu-screen">
+          <!-- High-Resolution 2D/3D Menu Canvas Layer -->
+          <canvas id="menu-art-canvas" class="menu-art-canvas"></canvas>
+
+          <!-- Top-right "version 1.7" watermark -->
+          <div class="goi-version-tag">version 1.7</div>
+
+          <!-- White Title Block over the Rock ("Getting Over It / with Bennett Foddy") -->
+          <div class="goi-logo-block">
+            <div class="goi-hand-title">Getting Over It</div>
+            <div class="goi-hand-sub">with Bennett Foddy</div>
+          </div>
+
+          <!-- Right-Side Vertical Menu Options (Beside the Hammer Handle) -->
+          <nav id="goi-menu-nav" class="goi-menu-nav">
+            <button id="menu-btn-continue" class="goi-menu-item">Continue</button>
+            <button id="menu-btn-newgame" class="goi-menu-item">New Game</button>
+            <button id="menu-btn-settings" class="goi-menu-item">Settings</button>
+            <button id="menu-btn-credits" class="goi-menu-item">Credits</button>
+            <button id="menu-btn-quit" class="goi-menu-item">Quit</button>
+          </nav>
+
+          <!-- Hidden internal loading elements (kept hidden so no extra bars appear on menu) -->
+          <div id="launcher-loading-wrap" class="menu-loading-bar-wrap hidden">
+            <div class="menu-loading-track">
+              <div id="loading-bar-fill" class="menu-loading-fill"></div>
+            </div>
+            <div id="loading-status-text" class="menu-loading-text"></div>
+          </div>
+
+          <!-- Authentic Getting Over It v1.7 Full Settings Screen (SettingsMenu.cs) -->
+          <aside id="goi-settings-drawer" class="goi-settings-screen hidden">
+            <!-- Top Translucent Banner: "Settings" -->
+            <div class="goi-settings-banner">
+              <span id="i18n-settings-title">Settings</span>
+            </div>
+
+            <!-- 12 Two-Column Settings Rows -->
+            <div class="goi-settings-grid">
+              <!-- 1. Resolution -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-res">Resolution</div>
+                <div class="goi-setting-control">
+                  <button id="btn-resolution" class="goi-res-bar" type="button">1920x1080 120Hz</button>
+                </div>
+              </div>
+
+              <!-- 2. Quality -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-quality">Quality</div>
+                <div class="goi-setting-control">
+                  <div class="goi-quality-ctrl">
+                    <button id="btn-quality-prev" class="goi-tri-arrow left" type="button" aria-label="Previous Quality"></button>
+                    <span id="val-quality" class="goi-quality-val">Good</span>
+                    <button id="btn-quality-next" class="goi-tri-arrow right" type="button" aria-label="Next Quality"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Fullscreen -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-fullscreen">Fullscreen</div>
+                <div class="goi-setting-control">
+                  <label class="goi-bullseye">
+                    <input id="input-fullscreen" type="checkbox" checked />
+                    <span class="goi-bullseye-ring"><span class="goi-bullseye-dot"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 4. Vsync -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-vsync">Vsync</div>
+                <div class="goi-setting-control">
+                  <label class="goi-bullseye">
+                    <input id="input-vsync" type="checkbox" checked />
+                    <span class="goi-bullseye-ring"><span class="goi-bullseye-dot"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 5. Motion Blur -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-motionblur">Motion Blur</div>
+                <div class="goi-setting-control">
+                  <label class="goi-bullseye">
+                    <input id="input-motion-blur" type="checkbox" checked />
+                    <span class="goi-bullseye-ring"><span class="goi-bullseye-dot"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 6. Show mouse cursor -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-cursor">Show mouse cursor</div>
+                <div class="goi-setting-control">
+                  <label class="goi-bullseye">
+                    <input id="input-show-cursor" type="checkbox" checked />
+                    <span class="goi-bullseye-ring"><span class="goi-bullseye-dot"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 7. Use trackpad tuning -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-trackpad">Use trackpad tuning</div>
+                <div class="goi-setting-control">
+                  <label class="goi-bullseye">
+                    <input id="input-pointer-lock" type="checkbox" checked />
+                    <span class="goi-bullseye-ring"><span class="goi-bullseye-dot"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 8. Subtitles -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-subtitles">Subtitles</div>
+                <div class="goi-setting-control">
+                  <label class="goi-bullseye">
+                    <input id="input-subtitles" type="checkbox" checked />
+                    <span class="goi-bullseye-ring"><span class="goi-bullseye-dot"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 9. Mouse sensitivity -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-sensitivity">Mouse sensitivity</div>
+                <div class="goi-setting-control">
+                  <div class="goi-line-slider">
+                    <span class="goi-slider-ring-left"></span>
+                    <div class="goi-slider-track">
+                      <input id="input-sensitivity" type="range" min="0.2" max="2.2" step="0.02" value="0.96" />
+                    </div>
+                    <span class="goi-slider-end-tick"></span>
+                    <span class="goi-slider-rings-right"><i></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 10. Music volume -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-music">Music volume</div>
+                <div class="goi-setting-control">
+                  <div class="goi-line-slider">
+                    <span class="goi-slider-ring-left"></span>
+                    <div class="goi-slider-track">
+                      <input id="input-music-volume" type="range" min="0" max="100" step="1" value="96" />
+                    </div>
+                    <span class="goi-slider-rings-right"><i></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 11. Voiceover volume -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-voiceover">Voiceover volume</div>
+                <div class="goi-setting-control">
+                  <div class="goi-line-slider">
+                    <span class="goi-slider-ring-left"></span>
+                    <div class="goi-slider-track">
+                      <input id="input-voice-volume" type="range" min="0" max="100" step="1" value="96" />
+                    </div>
+                    <span class="goi-slider-rings-right"><i></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 12. Effects volume -->
+              <div class="goi-setting-row">
+                <div class="goi-setting-label" id="i18n-effects">Effects volume</div>
+                <div class="goi-setting-control">
+                  <div class="goi-line-slider">
+                    <span class="goi-slider-ring-left"></span>
+                    <div class="goi-slider-track">
+                      <input id="input-volume" type="range" min="0" max="100" step="1" value="96" />
+                    </div>
+                    <span class="goi-slider-rings-right"><i></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hidden compatibility inputs -->
+            <input id="input-zoom" type="hidden" value="11.2" />
+            <input id="input-reach-guide" type="checkbox" class="hidden" />
+            <input id="input-golden-pot" type="checkbox" class="hidden" />
+            <span id="val-sensitivity" class="hidden">1.00</span>
+            <span id="val-volume" class="hidden">96%</span>
+            <span id="val-zoom" class="hidden">11.2m</span>
+
+            <!-- Bottom Action Buttons: Back & Apply -->
+            <div class="goi-settings-bottom-btns">
+              <button id="btn-close-settings" class="goi-rect-btn" type="button">Back</button>
+              <button id="btn-apply-settings" class="goi-rect-btn" type="button">Apply</button>
+            </div>
+
+            <!-- Bottom-Left 5 Language Flags (EN, RU, JA, ZH, KO) -->
+            <div class="goi-lang-flags">
+              <!-- USA Flag -->
+              <button class="goi-flag-btn active" data-lang="en" type="button" title="English">
+                <svg viewBox="0 0 38 24" width="100%" height="100%">
+                  <rect width="38" height="24" fill="#b22234" />
+                  <path d="M0,2.77H38M0,6.46H38M0,10.15H38M0,13.85H38M0,17.54H38M0,21.23H38" stroke="#fff" stroke-width="1.85" />
+                  <rect width="16" height="12.92" fill="#3c3b6e" />
+                  <g fill="#fff">
+                    <circle cx="2.5" cy="2.2" r="0.7" /><circle cx="5.5" cy="2.2" r="0.7" /><circle cx="8.5" cy="2.2" r="0.7" /><circle cx="11.5" cy="2.2" r="0.7" /><circle cx="14.2" cy="2.2" r="0.7" />
+                    <circle cx="4.0" cy="4.3" r="0.7" /><circle cx="7.0" cy="4.3" r="0.7" /><circle cx="10.0" cy="4.3" r="0.7" /><circle cx="13.0" cy="4.3" r="0.7" />
+                    <circle cx="2.5" cy="6.4" r="0.7" /><circle cx="5.5" cy="6.4" r="0.7" /><circle cx="8.5" cy="6.4" r="0.7" /><circle cx="11.5" cy="6.4" r="0.7" /><circle cx="14.2" cy="6.4" r="0.7" />
+                    <circle cx="4.0" cy="8.5" r="0.7" /><circle cx="7.0" cy="8.5" r="0.7" /><circle cx="10.0" cy="8.5" r="0.7" /><circle cx="13.0" cy="8.5" r="0.7" />
+                    <circle cx="2.5" cy="10.6" r="0.7" /><circle cx="5.5" cy="10.6" r="0.7" /><circle cx="8.5" cy="10.6" r="0.7" /><circle cx="11.5" cy="10.6" r="0.7" /><circle cx="14.2" cy="10.6" r="0.7" />
+                  </g>
+                </svg>
+              </button>
+              <!-- Russia Flag -->
+              <button class="goi-flag-btn" data-lang="ru" type="button" title="Русский">
+                <svg viewBox="0 0 38 24" width="100%" height="100%">
+                  <rect width="38" height="8" y="0" fill="#ffffff" />
+                  <rect width="38" height="8" y="8" fill="#0039a6" />
+                  <rect width="38" height="8" y="16" fill="#d52b1e" />
+                </svg>
+              </button>
+              <!-- Japan Flag -->
+              <button class="goi-flag-btn" data-lang="ja" type="button" title="日本語">
+                <svg viewBox="0 0 38 24" width="100%" height="100%">
+                  <rect width="38" height="24" fill="#ffffff" />
+                  <circle cx="19" cy="12" r="6.8" fill="#bc002d" />
+                </svg>
+              </button>
+              <!-- China Flag -->
+              <button class="goi-flag-btn" data-lang="zh" type="button" title="简体中文">
+                <svg viewBox="0 0 38 24" width="100%" height="100%">
+                  <rect width="38" height="24" fill="#de2910" />
+                  <polygon points="6,3.2 7.1,6.6 10.6,6.6 7.8,8.6 8.8,12 6,9.9 3.2,12 4.2,8.6 1.4,6.6 4.9,6.6" fill="#ffde00" />
+                  <circle cx="13" cy="3.2" r="0.9" fill="#ffde00" />
+                  <circle cx="15" cy="5.5" r="0.9" fill="#ffde00" />
+                  <circle cx="15" cy="8.5" r="0.9" fill="#ffde00" />
+                  <circle cx="13" cy="10.8" r="0.9" fill="#ffde00" />
+                </svg>
+              </button>
+              <!-- South Korea Flag -->
+              <button class="goi-flag-btn" data-lang="ko" type="button" title="한국어">
+                <svg viewBox="0 0 38 24" width="100%" height="100%">
+                  <rect width="38" height="24" fill="#ffffff" />
+                  <circle cx="19" cy="12" r="5.6" fill="#cd2e3a" />
+                  <path d="M13.4,12 A5.6,5.6 0 0,0 24.6,12 A2.8,2.8 0 0,0 19,12 A2.8,2.8 0 0,1 13.4,12 Z" fill="#0047a0" />
+                  <g stroke="#000" stroke-width="1.3">
+                    <line x1="9.5" y1="4.8" x2="12.5" y2="8.8" />
+                    <line x1="11.2" y1="3.6" x2="14.2" y2="7.6" />
+                    <line x1="25.5" y1="4.8" x2="28.5" y2="8.8" />
+                    <line x1="23.8" y1="6.0" x2="26.8" y2="10.0" />
+                    <line x1="9.5" y1="19.2" x2="12.5" y2="15.2" />
+                    <line x1="25.5" y1="19.2" x2="28.5" y2="15.2" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             STAGE 2: AUTHENTIC IN-GAME OVERLAY (Pure Gameplay + Subtitles Only)
+             ================================================================ -->
+        <section id="hud-screen" class="hud-screen hidden">
+          <!-- Hidden internal stat elements (no visible HUD buttons in original game) -->
+          <div class="ingame-quick-bar hidden">
+            <span id="hud-altitude" class="ingame-stat">0.0m</span>
+            <span id="hud-timer" class="ingame-stat muted">00:00</span>
+            <button id="btn-hud-checkpoint" class="ingame-mini-btn"></button>
+            <button id="btn-hud-debug" class="ingame-mini-btn"></button>
+            <button id="btn-hud-sound" class="ingame-mini-btn"></button>
+            <button id="btn-hud-pause" class="ingame-mini-btn"></button>
+          </div>
+
+          <span id="hud-peak" class="hidden"></span>
+          <div id="hud-progress-fill" class="hidden"></div>
+          <strong id="hud-falls" class="hidden">0</strong>
+          <div id="hud-zone-name" class="hidden"></div>
+
+          <!-- Optional Box2D Physics Telemetry Panel (Hidden unless developer presses 'B') -->
+          <div id="telemetry-panel" class="telemetry-box hidden">
+            <h5>level1 Box2D / Planck.js Telemetry</h5>
+            <div class="tel-row"><span>Sim Rate:</span><span id="tel-fps">60 FPS</span></div>
+            <div class="tel-row"><span>Player Pos:</span><span id="tel-pot-pos">(-44.28, -2.42)</span></div>
+            <div class="tel-row"><span>Player Vel:</span><span id="tel-pot-vel">(0.00, 0.00)</span></div>
+            <div class="tel-row"><span>Tip Pos:</span><span id="tel-hammer-pos">(-42.88, -1.05)</span></div>
+            <div class="tel-row"><span>Tip Contact:</span><span id="tel-contact">FREE AIR</span></div>
+            <div class="tel-row"><span>Motor Force:</span><span id="tel-force">0.0 N</span></div>
+          </div>
+
+          <!-- Authentic Bennett Foddy Bottom Subtitles (Narrator.cs white outlined text) -->
+          <div id="quote-toast" class="goi-subtitle-bar hidden">
+            <div id="quote-text" class="goi-subtitle-text">
+              There is no feeling more intense than starting over.
+            </div>
+            <div id="quote-sub" class="goi-subtitle-stage hidden"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             IN-GAME PAUSE MENU OVERLAY (Esc inside level1)
+             ================================================================ -->
+        <section id="pause-modal" class="goi-pause-overlay hidden">
+          <div class="goi-pause-box">
+            <h2 class="goi-pause-title">Paused</h2>
+            <div class="goi-pause-links">
+              <button id="btn-resume" class="goi-menu-item">Resume</button>
+              <button id="btn-pause-settings" class="goi-menu-item">Settings</button>
+              <button id="btn-pause-restart" class="goi-menu-item">New Game</button>
+              <button id="btn-pause-credits" class="goi-menu-item">Credits</button>
+              <button id="btn-pause-mainmenu" class="goi-menu-item">Quit</button>
+              <button id="btn-pause-spawners" class="goi-menu-item hidden">Spawners</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             23 OFFICIAL DEBUG SPAWNERS MODAL (Saviour.DebugSpawners)
+             ================================================================ -->
+        <section id="checkpoint-modal" class="goi-modal-backdrop hidden">
+          <div class="goi-spawner-card">
+            <div class="goi-spawner-header">
+              <h3>Saviour.DebugSpawners (level1 — 23 Stages)</h3>
+              <button id="btn-close-checkpoint" class="ingame-mini-btn">✕ Close</button>
+            </div>
+            <div id="checkpoint-list" class="checkpoint-list"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 3: AUTHENTIC GETTING OVER IT HANDWRITTEN CREDITS ROLL
+             ================================================================ -->
+        <section id="credits-screen" class="goi-credits-screen hidden" title="Click or press Esc to return to menu">
+          <div class="credits-scroll-viewport">
+            <div id="credits-crawl" class="credits-crawl">
+              <!-- Cursive Handwritten Title ("Getting Over It") -->
+              <h1 class="credits-cursive-title">Getting Over It</h1>
+              <div class="credits-hand-sub">with Bennett Foddy</div>
+
+              <div class="credits-stanza">
+                <p>A game by:</p>
+                <p>Bennett Foddy</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Featuring design, art, code,</p>
+                <p>sounds, music, levels, 3D models,</p>
+                <p>textures, marketing, writing, QA,</p>
+                <p>and voice acting by:</p>
+                <p>Bennett Foddy</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p><span class="credits-underline">But also</span> featuring 3D models,</p>
+                <p>textures, music, sounds and code by:</p>
+                <p>various other folks.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p><span class="credits-underline">In particular</span>...</p>
+                <p>The original 'Sexy Hiking' game</p>
+                <p>concept is by:</p>
+                <p>Jazzuo</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>The sweet ray-marched clouds</p>
+                <p>are made using:</p>
+                <p>Fog Volume by David Miranda</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>One additional voice sample by:</p>
+                <p>Gabe Cuzzillo</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>All the music is in the public</p>
+                <p>domain, as far as I can tell.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Getting Over It was commissioned</p>
+                <p>by John Polson for the</p>
+                <p>Humble monthly bundle</p>
+                <p>and</p>
+                <p>it was at the</p>
+                <p>NYU Game Center</p>
+                <p>in New York City.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>iOS port by</p>
+                <p>M@ Boch &amp; Zach Gage</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>It's been a while since I wrote</p>
+                <p>anything by hand... This is</p>
+                <p>making my fingers hurt.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>If you enjoyed this game, I bet</p>
+                <p>you'll also enjoy the game that</p>
+                <p>inspired it:</p>
+                <p>Sexy Hiking by Jazzuo,</p>
+                <p>a free game you can still find</p>
+                <p>at his website: www.jazzuo.wz.cz</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>You might also enjoy:</p>
+                <p>Punishment by Messhof</p>
+                <p>Desert Golfing by Justin Smith</p>
+                <p>Rain World by Videocult</p>
+                <p>Zip Zap by Phillip Stollenmeyer</p>
+                <p>Golden Tee Golf by Incredible</p>
+                <p>Technologies.</p>
+                <p>Elastomania by Balasz Rozsa</p>
+                <p>Bivovac by Infogrames</p>
+                <p>Ski Stunt Simulator by Michiel van</p>
+                <p>de Panne</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Shout-outs to</p>
+                <p>Genevieve</p>
+                <p>Gabe &amp; Matt, my coworking brothers</p>
+                <p>Doug, Ramiro &amp; Noah, my sportsfriends</p>
+                <p>my New York colleagues, at NYU</p>
+                <p>and outside of it:</p>
+                <p>Frank, Zach, Robert, Kevin, Margaret,</p>
+                <p>Charles, Eddy, Mitli, Naomi, Clara,</p>
+                <p>Simon, Rob, Rob, Grant, Matt, Eric,</p>
+                <p>AP, Ivan, Jesse, Diego</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>To Ian Snyder, who was first to</p>
+                <p>the top of the mountain.</p>
+                <p>And to Corey Martin, who was first</p>
+                <p>to complete a successful speedrun</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Thanks to Burgess for making the</p>
+                <p>coptic-stitch notebook I'm writing</p>
+                <p>these credits in.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Designer friends who helped to test the game:</p>
+                <p>Pen W., Mark E., Stephen L., Terry C.</p>
+                <p>Farbs W., Borut P., Alan H., Adam S.,</p>
+                <p>Martin J., Mattias L., Chris H., Andy H.</p>
+                <p>Guilherme T., James M., Jimmy A., Alex G,</p>
+                <p>Josh M., Stephen C., Tim F., Chris X.</p>
+                <p>Mel K., Kevin Z, Ivan S. Asher V.</p>
+                <p>Young Tag Lim, Ranchynskyy I.,</p>
+                <p>Mike Minakawa</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Thanks to Jazzuo, a genius and</p>
+                <p>the inspiration for this piece.</p>
+                <p>I hope you get to play it one day.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Thanks to Nina for Cibele and to</p>
+                <p>Davey for The Beginner's Guide</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>And</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>thanks to you, for playing my</p>
+                <p>game and for reading the credits.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>So</p>
+                <p>Sorry about that one time when</p>
+                <p>you got all the way to the top</p>
+                <p>and fell all the way to the bottom.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Okay, that's it from me.</p>
+              </div>
+
+              <div class="credits-stanza">
+                <p>Bennett Foddy.</p>
+                <p>2017</p>
+              </div>
+
+              <div class="credits-final-stats hidden" id="credits-final-stats">
+                <p>Climb Time: <strong id="vic-time">00:00.0</strong> &bull; Hammer Impacts: <strong id="vic-strokes">0</strong> &bull; Major Falls: <strong id="vic-falls">0</strong></p>
+              </div>
+            </div>
+          </div>
+          <button id="btn-credits-back" class="credits-back-btn hidden">← Return to Main Menu (Esc)</button>
+        </section>
+
+        <!-- Corner Fullscreen Toggle Button -->
+        <button
+          id="btn-corner-fullscreen"
+          class="corner-fullscreen-btn"
+          type="button"
+          title="Toggle Fullscreen (Alt + Enter)"
+          aria-label="Toggle Fullscreen"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

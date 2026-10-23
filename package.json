@@ -1,0 +1,19 @@
+{
+  "name": "getting-over-it-browser-edition",
+  "version": "1.0.0",
+  "description": "Browser-based 3D physics climbing game inspired by Getting Over It with Bennett Foddy, built with Three.js and Planck.js (Box2D).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test:physics": "node tests/verify-physics.js"
+  },
+  "dependencies": {
+    "planck-js": "^1.0.6",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Original commercial game files (not redistributable, very large)
+Getting.Over.It.with.Bennett.Foddy.v1.7/
+*.log

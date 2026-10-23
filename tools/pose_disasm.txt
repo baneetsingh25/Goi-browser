@@ -1,0 +1,602 @@
+=== PoseControl.Awake ===
+  IL_000c: ldarg.0         
+  IL_000d: ldnull          
+  IL_000e: stfld           Field::lookOverride
+  IL_0013: ldarg.0         
+  IL_0014: ldc.r4          0.0
+  IL_0019: stfld           Field::timeSinceOverride
+  IL_001e: ldarg.0         
+  IL_001f: call            MemberRef::Vector3.get_zero
+  IL_0024: stfld           Field::lookVel
+  IL_0029: ldarg.0         
+  IL_002a: ldarg.0         
+  IL_002b: ldfld           Field::interestingItemParent
+  IL_0030: callvirt        tok(0x2B000041)
+  IL_0035: stfld           Field::interestingItems
+  IL_003a: ldarg.0         
+  IL_003b: ldc.r4          1.0
+  IL_0040: stfld           Field::handBlend
+  IL_0045: ldarg.0         
+  IL_0046: ldc.r4          0.0
+  IL_004b: ldc.r4          0.5220000147819519
+  IL_0050: ldc.r4          0.0
+  IL_0055: newobj          MemberRef::Vector3..ctor
+  IL_005a: stfld           Field::leftHandReset
+  IL_005f: ldarg.0         
+  IL_0060: ldc.r4          0.0
+  IL_0065: ldc.r4          0.5220000147819519
+  IL_006a: ldc.r4          0.0
+  IL_006f: newobj          MemberRef::Vector3..ctor
+  IL_0074: stfld           Field::rightHandReset
+  IL_0079: ldarg.0         
+  IL_007a: ldc.r4          0.0
+  IL_007f: ldc.r4          0.18199999630451202
+  IL_0084: ldc.r4          0.09000000357627869
+  IL_0089: newobj          MemberRef::Vector3..ctor
+  IL_008e: stfld           Field::leftGripCenterReset
+  IL_0093: ldarg.0         
+  IL_0094: ldc.r4          0.0
+  IL_0099: ldc.r4          0.17100000381469727
+  IL_009e: ldc.r4          0.06300000101327896
+  IL_00a3: newobj          MemberRef::Vector3..ctor
+  IL_00a8: stfld           Field::rightGripCenterReset
+  IL_00ad: ldarg.0         
+  IL_00ae: ldarg.0         
+  IL_00af: ldfld           Field::leftHand
+  IL_00b4: callvirt        MemberRef::Transform.get_localPosition
+  IL_00b9: stloc.0         
+  IL_00ba: ldloca.s        local(0x0000)
+  IL_00bc: call            MemberRef::Vector3.get_magnitude
+  IL_00c1: stfld           Field::leftForearmLength
+  IL_00c6: ldarg.0         
+  IL_00c7: ldarg.0         
+  IL_00c8: ldfld           Field::rightHand
+  IL_00cd: callvirt        MemberRef::Transform.get_localPosition
+  IL_00d2: stloc.0         
+  IL_00d3: ldloca.s        local(0x0000)
+  IL_00d5: call            MemberRef::Vector3.get_magnitude
+  IL_00da: stfld           Field::rightForearmLength
+  IL_00df: ldarg.0         
+  IL_00e0: ldarg.0         
+  IL_00e1: ldfld           Field::spline
+  IL_00e6: callvirt        MethodDef::get_ControlPointCount
+  IL_00eb: newarr          TypeRef::Vector3
+  IL_00f0: stfld           Field::controlPoints
+  IL_00f5: ldc.i4.0        
+  IL_00f6: stloc.1         
+  IL_00f7: br.s            tok(0x0000011F)
+  IL_00f9: ldarg.0         
+  IL_00fa: ldfld           Field::controlPoints
+  IL_00ff: ldloc.1         
+  IL_0100: ldarg.0         
+  IL_0101: ldfld           Field::spline
+  IL_0106: ldfld           Field::ControlPoints
+  IL_010b: ldloc.1         
+  IL_010c: callvirt        MemberRef::.get_Item
+  IL_0111: callvirt        MethodDef::get_position
+  IL_0116: stelem          TypeRef::Vector3
+  IL_011b: ldloc.1         
+  IL_011c: ldc.i4.1        
+  IL_011d: add             
+  IL_011e: stloc.1         
+  IL_011f: ldloc.1         
+  IL_0120: ldarg.0         
+  IL_0121: ldfld           Field::spline
+  IL_0126: callvirt        MethodDef::get_ControlPointCount
+  IL_012b: blt.s           tok(0x000000F9)
+  IL_012d: ldarg.0         
+  IL_012e: call            MethodDef::LateUpdate
+  IL_0133: ldarg.0         
+  IL_0134: call            MethodDef::LateUpdate
+  IL_0139: ret             
+
+==================================================
+
+=== PoseControl.LateUpdate ===
+  IL_000c: ldarg.0         
+  IL_000d: ldfld           Field::hinge
+  IL_0012: call            MemberRef::Object.op_Implicit
+  IL_0017: brtrue.s        tok(0x0000002A)
+  IL_0019: ldarg.0         
+  IL_001a: ldarg.0         
+  IL_001b: ldfld           Field::pc
+  IL_0020: ldfld           Field::hj
+  IL_0025: stfld           Field::hinge
+  IL_002a: ldarg.0         
+  IL_002b: ldfld           Field::slider
+  IL_0030: call            MemberRef::Object.op_Implicit
+  IL_0035: brtrue.s        tok(0x00000048)
+  IL_0037: ldarg.0         
+  IL_0038: ldarg.0         
+  IL_0039: ldfld           Field::pc
+  IL_003e: ldfld           Field::sj
+  IL_0043: stfld           Field::slider
+  IL_0048: ldc.r4          100.0
+  IL_004d: stloc.0         
+  IL_004e: ldc.r4          2.0
+  IL_0053: stloc.1         
+  IL_0054: ldc.r4          1.0
+  IL_0059: stloc.2         
+  IL_005a: ldc.r4          5.0
+  IL_005f: stloc.3         
+  IL_0060: ldarg.0         
+  IL_0061: ldfld           Field::lookOverride
+  IL_0066: ldnull          
+  IL_0067: call            MemberRef::Object.op_Equality
+  IL_006c: brfalse         tok(0x0000014C)
+  IL_0071: ldarg.0         
+  IL_0072: ldarg.0         
+  IL_0073: ldfld           Field::timeSinceOverride
+  IL_0078: call            MemberRef::Time.get_deltaTime
+  IL_007d: add             
+  IL_007e: stfld           Field::timeSinceOverride
+  IL_0083: ldarg.0         
+  IL_0084: ldfld           Field::lookTarget
+  IL_0089: ldarg.0         
+  IL_008a: ldfld           Field::lookTarget
+  IL_008f: callvirt        MemberRef::Transform.get_position
+  IL_0094: ldarg.0         
+  IL_0095: ldfld           Field::tip
+  IL_009a: callvirt        MemberRef::Transform.get_position
+  IL_009f: ldarg.0         
+  IL_00a0: ldflda          Field::lookVel
+  IL_00a5: ldc.r4          0.20000000298023224
+  IL_00aa: call            MemberRef::Vector3.SmoothDamp
+  IL_00af: callvirt        MemberRef::Transform.set_position
+  IL_00b4: call            MemberRef::Random.get_value
+  IL_00b9: call            MemberRef::Time.get_deltaTime
+  IL_00be: ldloc.1         
+  IL_00bf: div             
+  IL_00c0: bge.un          tok(0x000001FE)
+  IL_00c5: ldarg.0         
+  IL_00c6: ldfld           Field::timeSinceOverride
+  IL_00cb: ldloc.3         
+  IL_00cc: ble.un          tok(0x000001FE)
+  IL_00d1: ldarg.0         
+  IL_00d2: ldfld           Field::interestingItems
+  IL_00d7: stloc.s         local(0x000E)
+  IL_00d9: ldc.i4.0        
+  IL_00da: stloc.s         local(0x000F)
+  IL_00dc: br.s            tok(0x0000013F)
+  IL_00de: ldloc.s         local(0x000E)
+  IL_00e0: ldloc.s         local(0x000F)
+  IL_00e2: ldelem.ref      
+  IL_00e3: stloc.s         local(0x0010)
+  IL_00e5: ldarg.0         
+  IL_00e6: ldfld           Field::dudeMeshHub
+  IL_00eb: callvirt        MemberRef::Transform.get_position
+  IL_00f0: ldc.r4          2.0
+  IL_00f5: ldc.r4          2.0
+  IL_00fa: ldc.r4          0.0
+  IL_00ff: newobj          MemberRef::Vector3..ctor
+  IL_0104: call            MemberRef::Vector3.op_Addition
+  IL_0109: ldloc.s         local(0x0010)
+  IL_010b: callvirt        MemberRef::Transform.get_position
+  IL_0110: call            MemberRef::Vector3.op_Subtraction
+  IL_0115: stloc.s         local(0x0011)
+  IL_0117: ldloca.s        local(0x0011)
+  IL_0119: call            MemberRef::Vector3.get_sqrMagnitude
+  IL_011e: ldloc.0         
+  IL_011f: bge.un.s        tok(0x00000139)
+  IL_0121: ldarg.0         
+  IL_0122: ldloc.s         local(0x0010)
+  IL_0124: stfld           Field::lookOverride
+  IL_0129: ldarg.0         
+  IL_012a: ldc.r4          0.0
+  IL_012f: stfld           Field::timeSinceOverride
+  IL_0134: br              tok(0x000001FE)
+  IL_0139: ldloc.s         local(0x000F)
+  IL_013b: ldc.i4.1        
+  IL_013c: add             
+  IL_013d: stloc.s         local(0x000F)
+  IL_013f: ldloc.s         local(0x000F)
+  IL_0141: ldloc.s         local(0x000E)
+  IL_0143: ldlen           
+  IL_0144: conv.i4         
+  IL_0145: blt.s           tok(0x000000DE)
+  IL_0147: br              tok(0x000001FE)
+  IL_014c: ldarg.0         
+  IL_014d: ldarg.0         
+  IL_014e: ldfld           Field::timeSinceOverride
+  IL_0153: call            MemberRef::Time.get_deltaTime
+  IL_0158: add             
+  IL_0159: stfld           Field::timeSinceOverride
+  IL_015e: ldarg.0         
+  IL_015f: ldfld           Field::lookTarget
+  IL_0164: ldarg.0         
+  IL_0165: ldfld           Field::lookTarget
+  IL_016a: callvirt        MemberRef::Transform.get_position
+  IL_016f: ldarg.0         
+  IL_0170: ldfld           Field::lookOverride
+  IL_0175: callvirt        MemberRef::Transform.get_position
+  IL_017a: ldarg.0         
+  IL_017b: ldflda          Field::lookVel
+  IL_0180: ldc.r4          0.20000000298023224
+  IL_0185: call            MemberRef::Vector3.SmoothDamp
+  IL_018a: callvirt        MemberRef::Transform.set_position
+  IL_018f: call            MemberRef::Random.get_value
+  IL_0194: call            MemberRef::Time.get_deltaTime
+  IL_0199: ldloc.1         
+  IL_019a: div             
+  IL_019b: bge.un.s        tok(0x000001A6)
+  IL_019d: ldarg.0         
+  IL_019e: ldfld           Field::timeSinceOverride
+  IL_01a3: ldloc.2         
+  IL_01a4: bgt.s           tok(0x000001EC)
+  IL_01a6: ldarg.0         
+  IL_01a7: ldfld           Field::dudeMeshHub
+  IL_01ac: callvirt        MemberRef::Transform.get_position
+  IL_01b1: ldc.r4          2.0
+  IL_01b6: ldc.r4          2.0
+  IL_01bb: ldc.r4          0.0
+  IL_01c0: newobj          MemberRef::Vector3..ctor
+  IL_01c5: call            MemberRef::Vector3.op_Addition
+  IL_01ca: ldarg.0         
+  IL_01cb: ldfld           Field::lookOverride
+  IL_01d0: callvirt        MemberRef::Transform.get_position
+  IL_01d5: call            MemberRef::Vector3.op_Subtraction
+  IL_01da: stloc.s         local(0x0011)
+  IL_01dc: ldloca.s        local(0x0011)
+  IL_01de: call            MemberRef::Vector3.get_sqrMagnitude
+  IL_01e3: ldloc.0         
+  IL_01e4: ldc.r4          1.5
+  IL_01e9: mul             
+  IL_01ea: ble.un.s        tok(0x000001FE)
+  IL_01ec: ldarg.0         
+  IL_01ed: ldnull          
+  IL_01ee: stfld           Field::lookOverride
+  IL_01f3: ldarg.0         
+  IL_01f4: ldc.r4          0.0
+  IL_01f9: stfld           Field::timeSinceOverride
+  IL_01fe: ldarg.0         
+  IL_01ff: ldfld           Field::hinge
+  IL_0204: callvirt        MemberRef::HingeJoint2D.get_jointAngle
+  IL_0209: stloc.s         local(0x0004)
+  IL_020b: ldarg.0         
+  IL_020c: ldarg.0         
+  IL_020d: ldfld           Field::center
+  IL_0212: callvirt        MemberRef::Transform.get_position
+  IL_0217: call            MethodDef::GetNearestSplineZ
+  IL_021c: stloc.s         local(0x0005)
+  IL_021e: ldarg.0         
+  IL_021f: ldfld           Field::dudeMeshHub
+  IL_0224: ldarg.0         
+  IL_0225: ldfld           Field::dudeMeshHub
+  IL_022a: callvirt        MemberRef::Transform.get_position
+  IL_022f: ldfld           MemberRef::Vector3.x
+  IL_0234: ldarg.0         
+  IL_0235: ldfld           Field::dudeMeshHub
+  IL_023a: callvirt        MemberRef::Transform.get_position
+  IL_023f: ldfld           MemberRef::Vector3.y
+  IL_0244: ldloc.s         local(0x0005)
+  IL_0246: newobj          MemberRef::Vector3..ctor
+  IL_024b: callvirt        MemberRef::Transform.set_position
+  IL_0250: ldarg.0         
+  IL_0251: ldfld           Field::potMeshHub
+  IL_0256: ldarg.0         
+  IL_0257: ldfld           Field::potMeshHub
+  IL_025c: callvirt        MemberRef::Transform.get_position
+  IL_0261: ldfld           MemberRef::Vector3.x
+  IL_0266: ldarg.0         
+  IL_0267: ldfld           Field::potMeshHub
+  IL_026c: callvirt        MemberRef::Transform.get_position
+  IL_0271: ldfld           MemberRef::Vector3.y
+  IL_0276: ldloc.s         local(0x0005)
+  IL_0278: ldarg.0         
+  IL_0279: ldfld           Field::dudePotOffset
+  IL_027e: sub             
+  IL_027f: newobj          MemberRef::Vector3..ctor
+  IL_0284: callvirt        MemberRef::Transform.set_position
+  IL_0289: ldarg.0         
+  IL_028a: ldfld           Field::slider
+  IL_028f: callvirt        MemberRef::SliderJoint2D.get_jointTranslation
+  IL_0294: ldc.r4          0.0
+  IL_0299: blt.un.s        tok(0x000002C0)
+  IL_029b: ldarg.0         
+  IL_029c: ldfld           Field::slider
+  IL_02a1: callvirt        MemberRef::SliderJoint2D.get_jointTranslation
+  IL_02a6: neg             
+  IL_02a7: ldarg.0         
+  IL_02a8: ldfld           Field::slider
+  IL_02ad: callvirt        MemberRef::SliderJoint2D.get_limits
+  IL_02b2: stloc.s         local(0x0012)
+  IL_02b4: ldloca.s        local(0x0012)
+  IL_02b6: call            MemberRef::JointTranslationLimits2D.get_max
+  IL_02bb: div             
+  IL_02bc: stloc.s         local(0x0006)
+  IL_02be: br.s            tok(0x000002E2)
+  IL_02c0: ldarg.0         
+  IL_02c1: ldfld           Field::slider
+  IL_02c6: callvirt        MemberRef::SliderJoint2D.get_jointTranslation
+  IL_02cb: ldarg.0         
+  IL_02cc: ldfld           Field::slider
+  IL_02d1: callvirt        MemberRef::SliderJoint2D.get_limits
+  IL_02d6: stloc.s         local(0x0012)
+  IL_02d8: ldloca.s        local(0x0012)
+  IL_02da: call            MemberRef::JointTranslationLimits2D.get_min
+  IL_02df: div             
+  IL_02e0: stloc.s         local(0x0006)
+  IL_02e2: ldarg.0         
+  IL_02e3: ldfld           Field::anim
+  IL_02e8: ldstr           tok(0x70002F8E)
+  IL_02ed: callvirt        MemberRef::Animator.GetLayerIndex
+  IL_02f2: stloc.s         local(0x0007)
+  IL_02f4: ldarg.0         
+  IL_02f5: ldfld           Field::animating
+  IL_02fa: brfalse.s       tok(0x0000036B)
+  IL_02fc: ldarg.0         
+  IL_02fd: ldfld           Field::blendAmt
+  IL_0302: ldc.r4          0.0
+  IL_0307: bgt.un.s        tok(0x0000031D)
+  IL_0309: ldarg.0         
+  IL_030a: ldc.i4.0        
+  IL_030b: stfld           Field::animating
+  IL_0310: ldarg.0         
+  IL_0311: ldfld           Field::anim
+  IL_0316: callvirt        MemberRef::Animator.StopPlayback
+  IL_031b: br.s            tok(0x0000036B)
+  IL_031d: ldc.i4.0        
+  IL_031e: stloc.s         local(0x0013)
+  IL_0320: br.s            tok(0x0000035C)
+  IL_0322: ldloc.s         local(0x0013)
+  IL_0324: ldloc.s         local(0x0007)
+  IL_0326: bne.un.s        tok(0x0000033D)
+  IL_0328: ldarg.0         
+  IL_0329: ldfld           Field::anim
+  IL_032e: ldloc.s         local(0x0013)
+  IL_0330: ldarg.0         
+  IL_0331: ldfld           Field::blendAmt
+  IL_0336: callvirt        MemberRef::Animator.SetLayerWeight
+  IL_033b: br.s            tok(0x00000356)
+  IL_033d: ldarg.0         
+  IL_033e: ldfld           Field::anim
+  IL_0343: ldloc.s         local(0x0013)
+  IL_0345: ldc.r4          1.0
+  IL_034a: ldarg.0         
+  IL_034b: ldfld           Field::blendAmt
+  IL_0350: sub             
+  IL_0351: callvirt        MemberRef::Animator.SetLayerWeight
+  IL_0356: ldloc.s         local(0x0013)
+  IL_0358: ldc.i4.1        
+  IL_0359: add             
+  IL_035a: stloc.s         local(0x0013)
+  IL_035c: ldloc.s         local(0x0013)
+  IL_035e: ldarg.0         
+  IL_035f: ldfld           Field::anim
+  IL_0364: callvirt        MemberRef::Animator.get_layerCount
+  IL_0369: blt.s           tok(0x00000322)
+  IL_036b: ldarg.0         
+  IL_036c: ldfld           Field::leftHand
+  IL_0371: ldarg.0         
+  IL_0372: ldfld           Field::leftHandReset
+  IL_0377: callvirt        MemberRef::Transform.set_localPosition
+  IL_037c: ldarg.0         
+  IL_037d: ldfld           Field::rightHand
+  IL_0382: ldarg.0         
+  IL_0383: ldfld           Field::rightHandReset
+  IL_0388: callvirt        MemberRef::Transform.set_localPosition
+  IL_038d: ldarg.0         
+  IL_038e: ldfld           Field::leftHandGripCenter
+  IL_0393: ldarg.0         
+  IL_0394: ldfld           Field::leftGripCenterReset
+  IL_0399: callvirt        MemberRef::Transform.set_localPosition
+  IL_039e: ldarg.0         
+  IL_039f: ldfld           Field::rightHandGripCenter
+  IL_03a4: ldarg.0         
+  IL_03a5: ldfld           Field::rightGripCenterReset
+  IL_03aa: callvirt        MemberRef::Transform.set_localPosition
+  IL_03af: ldarg.0         
+  IL_03b0: ldfld           Field::anim
+  IL_03b5: ldstr           tok(0x70002FBE)
+  IL_03ba: ldloc.s         local(0x0004)
+  IL_03bc: neg             
+  IL_03bd: ldc.r4          90.0
+  IL_03c2: add             
+  IL_03c3: ldarg.0         
+  IL_03c4: ldfld           Field::hinge
+  IL_03c9: callvirt        MemberRef::HingeJoint2D.get_referenceAngle
+  IL_03ce: sub             
+  IL_03cf: ldarg.0         
+  IL_03d0: ldfld           Field::hammerMeshHub
+  IL_03d5: callvirt        MemberRef::Transform.get_localEulerAngles
+  IL_03da: ldfld           MemberRef::Vector3.z
+  IL_03df: sub             
+  IL_03e0: ldc.r4          360.0
+  IL_03e5: call            MemberRef::Mathf.Repeat
+  IL_03ea: ldc.r4          180.0
+  IL_03ef: div             
+  IL_03f0: ldc.r4          1.0
+  IL_03f5: sub             
+  IL_03f6: callvirt        MemberRef::Animator.SetFloat
+  IL_03fb: ldarg.0         
+  IL_03fc: ldfld           Field::anim
+  IL_0401: ldstr           tok(0x70002FCA)
+  IL_0406: ldloc.s         local(0x0006)
+  IL_0408: neg             
+  IL_0409: ldc.r4          0.25
+  IL_040e: mul             
+  IL_040f: callvirt        MemberRef::Animator.SetFloat
+  IL_0414: ldarg.0         
+  IL_0415: ldfld           Field::anim
+  IL_041a: call            MemberRef::Time.get_deltaTime
+  IL_041f: callvirt        MemberRef::Animator.Update
+  IL_0424: ldarg.0         
+  IL_0425: ldfld           Field::hammerMeshHub
+  IL_042a: ldarg.0         
+  IL_042b: ldfld           Field::hammerMeshHub
+  IL_0430: callvirt        MemberRef::Transform.get_position
+  IL_0435: ldfld           MemberRef::Vector3.x
+  IL_043a: ldarg.0         
+  IL_043b: ldfld           Field::hammerMeshHub
+  IL_0440: callvirt        MemberRef::Transform.get_position
+  IL_0445: ldfld           MemberRef::Vector3.y
+  IL_044a: ldarg.0         
+  IL_044b: ldfld           Field::rightHandGripCenter
+  IL_0450: callvirt        MemberRef::Transform.get_position
+  IL_0455: ldfld           MemberRef::Vector3.z
+  IL_045a: newobj          MemberRef::Vector3..ctor
+  IL_045f: callvirt        MemberRef::Transform.set_position
+  IL_0464: ldarg.0         
+  IL_0465: ldfld           Field::leftHand
+  IL_046a: callvirt        MemberRef::Transform.get_rotation
+  IL_046f: stloc.s         local(0x0008)
+  IL_0471: ldarg.0         
+  IL_0472: ldfld           Field::rightHand
+  IL_0477: callvirt        MemberRef::Transform.get_rotation
+  IL_047c: stloc.s         local(0x0009)
+  IL_047e: ldarg.0         
+  IL_047f: ldfld           Field::leftElbow
+  IL_0484: callvirt        MemberRef::Transform.get_rotation
+  IL_0489: stloc.s         local(0x000A)
+  IL_048b: ldarg.0         
+  IL_048c: ldfld           Field::rightElbow
+  IL_0491: callvirt        MemberRef::Transform.get_rotation
+  IL_0496: stloc.s         local(0x000B)
+  IL_0498: ldarg.0         
+  IL_0499: ldfld           Field::leftHand
+  IL_049e: callvirt        MemberRef::Transform.get_position
+  IL_04a3: stloc.s         local(0x000C)
+  IL_04a5: ldarg.0         
+  IL_04a6: ldfld           Field::rightHand
+  IL_04ab: callvirt        MemberRef::Transform.get_position
+  IL_04b0: stloc.s         local(0x000D)
+  IL_04b2: ldc.i4.0        
+  IL_04b3: stloc.s         local(0x0014)
+  IL_04b5: br              tok(0x000005B0)
+  IL_04ba: ldarg.0         
+  IL_04bb: ldfld           Field::leftHandGripCenter
+  IL_04c0: callvirt        MemberRef::Transform.get_position
+  IL_04c5: ldarg.0         
+  IL_04c6: ldfld           Field::gripCenterLeft
+  IL_04cb: callvirt        MemberRef::Transform.get_position
+  IL_04d0: call            MemberRef::Vector3.op_Subtraction
+  IL_04d5: stloc.s         local(0x0015)
+  IL_04d7: ldarg.0         
+  IL_04d8: ldfld           Field::leftHand
+  IL_04dd: dup             
+  IL_04de: callvirt        MemberRef::Transform.get_position
+  IL_04e3: ldloc.s         local(0x0015)
+  IL_04e5: call            MemberRef::Vector3.op_Subtraction
+  IL_04ea: callvirt        MemberRef::Transform.set_position
+  IL_04ef: ldarg.0         
+  IL_04f0: ldfld           Field::rightHandGripCenter
+  IL_04f5: callvirt        MemberRef::Transform.get_position
+  IL_04fa: ldarg.0         
+  IL_04fb: ldfld           Field::gripCenterRight
+  IL_0500: callvirt        MemberRef::Transform.get_position
+  IL_0505: call            MemberRef::Vector3.op_Subtraction
+  IL_050a: stloc.s         local(0x0016)
+  IL_050c: ldarg.0         
+  IL_050d: ldfld           Field::rightHand
+  IL_0512: dup             
+  IL_0513: callvirt        MemberRef::Transform.get_position
+  IL_0518: ldloc.s         local(0x0016)
+  IL_051a: call            MemberRef::Vector3.op_Subtraction
+  IL_051f: callvirt        MemberRef::Transform.set_position
+  IL_0524: ldarg.0         
+  IL_0525: ldfld           Field::leftElbow
+  IL_052a: dup             
+  IL_052b: callvirt        MemberRef::Transform.get_rotation
+  IL_0530: call            MemberRef::Vector3.get_up
+  IL_0535: ldarg.0         
+  IL_0536: ldfld           Field::leftElbow
+  IL_053b: ldarg.0         
+  IL_053c: ldfld           Field::leftHand
+  IL_0541: callvirt        MemberRef::Transform.get_position
+  IL_0546: callvirt        MemberRef::Transform.InverseTransformPoint
+  IL_054b: call            MemberRef::Quaternion.FromToRotation
+  IL_0550: call            MemberRef::Quaternion.op_Multiply
+  IL_0555: callvirt        MemberRef::Transform.set_rotation
+  IL_055a: ldarg.0         
+  IL_055b: ldfld           Field::rightElbow
+  IL_0560: dup             
+  IL_0561: callvirt        MemberRef::Transform.get_rotation
+  IL_0566: call            MemberRef::Vector3.get_up
+  IL_056b: ldarg.0         
+  IL_056c: ldfld           Field::rightElbow
+  IL_0571: ldarg.0         
+  IL_0572: ldfld           Field::rightHand
+  IL_0577: callvirt        MemberRef::Transform.get_position
+  IL_057c: callvirt        MemberRef::Transform.InverseTransformPoint
+  IL_0581: call            MemberRef::Quaternion.FromToRotation
+  IL_0586: call            MemberRef::Quaternion.op_Multiply
+  IL_058b: callvirt        MemberRef::Transform.set_rotation
+  IL_0590: ldarg.0         
+  IL_0591: ldfld           Field::leftHand
+  IL_0596: ldloc.s         local(0x0008)
+  IL_0598: callvirt        MemberRef::Transform.set_rotation
+  IL_059d: ldarg.0         
+  IL_059e: ldfld           Field::rightHand
+  IL_05a3: ldloc.s         local(0x0009)
+  IL_05a5: callvirt        MemberRef::Transform.set_rotation
+  IL_05aa: ldloc.s         local(0x0014)
+  IL_05ac: ldc.i4.1        
+  IL_05ad: add             
+  IL_05ae: stloc.s         local(0x0014)
+  IL_05b0: ldloc.s         local(0x0014)
+  IL_05b2: ldc.i4.3        
+  IL_05b3: blt             tok(0x000004BA)
+  IL_05b8: ldarg.0         
+  IL_05b9: ldfld           Field::leftElbow
+  IL_05be: ldloc.s         local(0x000A)
+  IL_05c0: ldarg.0         
+  IL_05c1: ldfld           Field::leftElbow
+  IL_05c6: callvirt        MemberRef::Transform.get_rotation
+  IL_05cb: ldarg.0         
+  IL_05cc: ldfld           Field::handBlend
+  IL_05d1: call            MemberRef::Quaternion.Slerp
+  IL_05d6: callvirt        MemberRef::Transform.set_rotation
+  IL_05db: ldarg.0         
+  IL_05dc: ldfld           Field::rightElbow
+  IL_05e1: ldloc.s         local(0x000B)
+  IL_05e3: ldarg.0         
+  IL_05e4: ldfld           Field::rightElbow
+  IL_05e9: callvirt        MemberRef::Transform.get_rotation
+  IL_05ee: ldarg.0         
+  IL_05ef: ldfld           Field::handBlend
+  IL_05f4: call            MemberRef::Quaternion.Slerp
+  IL_05f9: callvirt        MemberRef::Transform.set_rotation
+  IL_05fe: ldarg.0         
+  IL_05ff: ldfld           Field::leftHand
+  IL_0604: ldloc.s         local(0x000C)
+  IL_0606: ldarg.0         
+  IL_0607: ldfld           Field::leftHand
+  IL_060c: callvirt        MemberRef::Transform.get_position
+  IL_0611: ldarg.0         
+  IL_0612: ldfld           Field::handBlend
+  IL_0617: call            MemberRef::Vector3.Lerp
+  IL_061c: callvirt        MemberRef::Transform.set_position
+  IL_0621: ldarg.0         
+  IL_0622: ldfld           Field::rightHand
+  IL_0627: ldloc.s         local(0x000D)
+  IL_0629: ldarg.0         
+  IL_062a: ldfld           Field::rightHand
+  IL_062f: callvirt        MemberRef::Transform.get_position
+  IL_0634: ldarg.0         
+  IL_0635: ldfld           Field::handBlend
+  IL_063a: call            MemberRef::Vector3.Lerp
+  IL_063f: callvirt        MemberRef::Transform.set_position
+  IL_0644: ldarg.0         
+  IL_0645: ldfld           Field::leftHand
+  IL_064a: ldloc.s         local(0x0008)
+  IL_064c: ldarg.0         
+  IL_064d: ldfld           Field::leftHand
+  IL_0652: callvirt        MemberRef::Transform.get_rotation
+  IL_0657: ldarg.0         
+  IL_0658: ldfld           Field::handBlend
+  IL_065d: call            MemberRef::Quaternion.Slerp
+  IL_0662: callvirt        MemberRef::Transform.set_rotation
+  IL_0667: ldarg.0         
+  IL_0668: ldfld           Field::rightHand
+  IL_066d: ldloc.s         local(0x0009)
+  IL_066f: ldarg.0         
+  IL_0670: ldfld           Field::rightHand
+  IL_0675: callvirt        MemberRef::Transform.get_rotation
+  IL_067a: ldarg.0         
+  IL_067b: ldfld           Field::handBlend
+  IL_0680: call            MemberRef::Quaternion.Slerp
+  IL_0685: callvirt        MemberRef::Transform.set_rotation
+  IL_068a: ret             
+
+==================================================
+

@@ -1,0 +1,184 @@
+{
+  "vertexCount": 842829,
+  "triangleCount": 595274,
+  "positionsByteOffset": 0,
+  "positionsByteLength": 10113948,
+  "normalsByteOffset": 10113948,
+  "normalsByteLength": 10113948,
+  "indicesByteOffset": 20227896,
+  "indicesByteLength": 7143288,
+  "colorsByteOffset": 27371184,
+  "colorsByteLength": 2528487,
+  "rocknessByteOffset": 29899671,
+  "rocknessByteLength": 842829,
+  "lights": [
+    {
+      "name": "EDISON+LIGHT",
+      "pos": [
+        14.87,
+        162.62,
+        -2.54
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.2
+    },
+    {
+      "name": "Light_Sconce_Mission_Style 2",
+      "pos": [
+        -14.641,
+        111.8,
+        0.626
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 0.9
+    },
+    {
+      "name": "Light_Sconce_Mission_Style 3",
+      "pos": [
+        -12.24,
+        111.138,
+        1.183
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 0.9
+    },
+    {
+      "name": "Light_Sconce_Mission_Style 4",
+      "pos": [
+        -11.935,
+        107.201,
+        4.926
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 0.9
+    },
+    {
+      "name": "EDISON+LIGHT (3)",
+      "pos": [
+        21.72,
+        162.5,
+        -2.54
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.2
+    },
+    {
+      "name": "Glow",
+      "pos": [
+        24.685,
+        73.349,
+        -0.033
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.5
+    },
+    {
+      "name": "Light_Sconce_Mission_Style",
+      "pos": [
+        -20.738,
+        112.089,
+        1.555
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 0.9
+    },
+    {
+      "name": "EDISON+LIGHT (5)",
+      "pos": [
+        24.934,
+        155.62,
+        -2.54
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.2
+    },
+    {
+      "name": "Light_Sconce_Mission_Style 1",
+      "pos": [
+        -17.227,
+        112.513,
+        0.023
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 0.9
+    },
+    {
+      "name": "EDISON+LIGHT (2)",
+      "pos": [
+        19.05,
+        162.89,
+        -2.54
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.2
+    },
+    {
+      "name": "EDISON+LIGHT (4)",
+      "pos": [
+        7.09,
+        157.88,
+        -2.54
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.2
+    },
+    {
+      "name": "EDISON+LIGHT (1)",
+      "pos": [
+        16.99,
+        162.58,
+        -2.54
+      ],
+      "color": [
+        1.0,
+        0.88,
+        0.65
+      ],
+      "intensity": 1.2
+    }
+  ]
+}
